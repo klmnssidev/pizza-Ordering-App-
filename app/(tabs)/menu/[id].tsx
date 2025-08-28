@@ -1,14 +1,16 @@
 import { Product } from "@/app/types";
 import products from "@/assets/data/products";
 import Button from "@/components/Button";
+import { useCart } from '@/providors/sotre';
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 const ProductDetails = () => {
-  const [selectedSize, setSelectedSize] = useState("L");
+  const [selectedSize, setSelectedSize] = useState("M");
   const { id } = useLocalSearchParams();
   const sizes = ["S", "M", "L", "XL"];
+  const addToCart = useCart();
   const product: Product | undefined = products.find(
     (p) => p.id === Number(id)
   );
@@ -28,20 +30,19 @@ const ProductDetails = () => {
         style={styles.image}
         resizeMode="contain"
       />
-
       <Text style={styles.sizeTitle}>Select Size:</Text>
       <View style={styles.sizes}>
         {sizes.map((size) => (
           <Pressable
-          key={size}
-          onPressIn={() => {
-            setSelectedSize(size);
-          }}
-          style={[
-            styles.size,
-            { backgroundColor: selectedSize === size ? "gray" : "white" },
-          ]}
-          onPress={() => setSelectedSize(size)}
+            key={size}
+            onPressIn={() => {
+              setSelectedSize(size);
+            }}
+            style={[
+              styles.size,
+              { backgroundColor: selectedSize === size ? "gray" : "white" },
+            ]}
+            onPress={() => setSelectedSize(size)}
           >
             <Text
               style={[
@@ -54,8 +55,13 @@ const ProductDetails = () => {
           </Pressable>
         ))}
       </View>
-        <Text style={styles.price}>Price:${product.price}</Text>
-      <Button onPress={()=>{console.warn('added')}}text= 'Add to cart'/>
+      <Text style={styles.price}>Price:${product.price}</Text>
+      <Button
+        onPress={() => {
+         addToCart
+        }}
+        text="Add to cart"
+      />
     </View>
   );
 };
@@ -72,8 +78,8 @@ const styles = StyleSheet.create({
   },
   price: {
     fontSize: 20,
-    color: 'black',
-    marginTop: 'auto',
+    color: "black",
+    marginTop: "auto",
     fontWeight: "bold",
   },
   sizes: {

@@ -1,8 +1,8 @@
-import { Redirect } from 'expo-router'
-import React from 'react'
+import { Redirect } from "expo-router";
+import React from "react";
 
 const index = () => {
-  return <Redirect href="/(tabs)/menu" />
-}
+  return <Redirect href="/(tabs)/menu" />;
+};
 
-export default index
+export default index;

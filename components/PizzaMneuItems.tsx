@@ -1,19 +1,21 @@
+import { useRouter } from "@/.expo/types/router";
 import { Product } from "@/app/types";
-import { Link } from "expo-router";
-import { Image, Pressable, StyleSheet, Text } from "react-native";
+import { Image, StyleSheet, Text, TouchableOpacity } from "react-native";
 const PizzaMneuItems = ({ product }: { product: Product }) => {
+  const router = useRouter();
   return (
-    <Link href={`/menu/${product.id}`} asChild>
-      <Pressable style={styles.container}>
-        <Image
-          source={{ uri: product.image || "" }}
-          style={styles.pizzaImage}
-          resizeMode="contain"
-        />
-        <Text style={styles.name}>{product.name}</Text>
-        <Text style={styles.price}>${product.price}</Text>
-      </Pressable>
-    </Link>
+    <TouchableOpacity
+      style={styles.container}
+      onPress={() => router.push(`/menu/${product.id}`)}
+    >
+      <Image
+        source={{ uri: product.image || "" }}
+        style={styles.pizzaImage}
+        resizeMode="contain"
+      />
+      <Text style={styles.name}>{product.name}</Text>
+      <Text style={styles.price}>${product.price}</Text>
+    </TouchableOpacity>
   );
 };
 
