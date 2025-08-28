@@ -1,4 +1,4 @@
-export type Product = {
+export  type Product = {
   id: number;
   image: string | null;
   name: string;
@@ -47,3 +47,8 @@ export type Profile = {
   id: string;
   group: string;
 };
+
+// Default export to satisfy the route requirement
+export default function Types() {
+  return null;
+}

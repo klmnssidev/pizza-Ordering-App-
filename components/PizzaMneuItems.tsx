@@ -1,17 +1,19 @@
-
 import { Product } from "@/app/types";
-import { Image, StyleSheet, Text, View } from "react-native";
-const PizzaMneuItems = ({product}: {product: Product}) => {
+import { Link } from "expo-router";
+import { Image, Pressable, StyleSheet, Text } from "react-native";
+const PizzaMneuItems = ({ product }: { product: Product }) => {
   return (
-    <View style={styles.container}>
-      <Image
-        source={{ uri: product.image || '' }}
-        style={styles.pizzaImage}
-        resizeMode="contain"
-      />
-      <Text style={styles.name}>{product.name}</Text>
-      <Text style={styles.price}>${product.price}</Text>
-    </View>
+    <Link href={`/menu/${product.id}`} asChild>
+      <Pressable style={styles.container}>
+        <Image
+          source={{ uri: product.image || "" }}
+          style={styles.pizzaImage}
+          resizeMode="contain"
+        />
+        <Text style={styles.name}>{product.name}</Text>
+        <Text style={styles.price}>${product.price}</Text>
+      </Pressable>
+    </Link>
   );
 };
 
