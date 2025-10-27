@@ -6,6 +6,8 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 this from feature/branch 
 
+another feat form feat branch 
+
 1. Install dependencies
 
    ```bash
