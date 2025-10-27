@@ -1,8 +1,17 @@
+import { useAuth } from "@/providors/authProvidors";
 import { Redirect } from "expo-router";
-import React from "react";
+import { ActivityIndicator } from "react-native";
 
-const index = () => {
-  return <Redirect href="/(tabs)/menu" />;
+const IndexPage = () => {
+  const { session, loading } = useAuth();
+  if (loading) {
+    return <ActivityIndicator size={"large"} color={"tomato"} style={{ flex: 1, justifyContent: "center", alignItems: "center" }} />;
+  }
+
+  if (!session) {
+    return <Redirect href={"/(Auth)/SignIn"} />;
+  }
+  return <Redirect href={"/(tabs)/menu"} />;
 };
 
-export default index;
+export default IndexPage;

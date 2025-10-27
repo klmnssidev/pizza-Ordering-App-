@@ -1,6 +1,6 @@
-import { useRouter } from "@/.expo/types/router";
 import { Product } from "@/app/types";
-import { Image, StyleSheet, Text, TouchableOpacity } from "react-native";
+import { useRouter } from "expo-router";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 const PizzaMneuItems = ({ product }: { product: Product }) => {
   const router = useRouter();
   return (
@@ -14,7 +14,10 @@ const PizzaMneuItems = ({ product }: { product: Product }) => {
         resizeMode="contain"
       />
       <Text style={styles.name}>{product.name}</Text>
-      <Text style={styles.price}>${product.price}</Text>
+      <View style={styles.priceContainer}>
+        <Text style={styles.priceText}>Started From:</Text>
+        <Text style={styles.price}>${product.price}</Text>
+      </View>
     </TouchableOpacity>
   );
 };
@@ -24,9 +27,22 @@ export default PizzaMneuItems;
 const styles = StyleSheet.create({
   container: {
     padding: 10,
-    backgroundColor: "white",
+    backgroundColor: "rgba(255, 99, 71, 0.1 rgba(0, 0, 0, 0.1)",
     flex: 1,
     maxWidth: "50%",
+  },
+
+  priceContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingTop: 10,
+  },
+
+  priceText: {
+    color: "gray",
+    fontSize: 12,
+    fontWeight: "500",
   },
 
   pizzaImage: {
@@ -36,13 +52,13 @@ const styles = StyleSheet.create({
   },
 
   price: {
-    color: "blue",
-    fontWeight: 600,
-    fontSize: 16,
-    marginTop: 8,
+    color: "tomato",
+    fontWeight: "bold",
+    fontSize: 14,
   },
   name: {
-    fontWeight: 600,
-    fontSize: 18,
+    fontWeight: "bold",
+    fontSize: 16,
+    fontFamily: "Inter_Bold",
   },
 });

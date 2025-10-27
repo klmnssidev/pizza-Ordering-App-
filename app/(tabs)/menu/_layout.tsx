@@ -1,7 +1,8 @@
 import products from "@/assets/data/products";
+import CostomHeader from "@/components/costomHeader";
 import { Ionicons } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import { Pressable } from "react-native";
+import { TouchableOpacity } from "react-native";
 
 const _layout = () => {
   return (
@@ -16,35 +17,38 @@ const _layout = () => {
             return product?.name || "Product Details";
           })(),
           headerLeft: () => (
-            <Pressable onPress={() => {router.back()}} style={{ marginLeft: 16 }}>
-              {({ pressed }) => (
-                <Ionicons
-                  name={pressed ? 'chevron-back-circle' : 'chevron-back-circle-outline'}
-                  size={30}
-                  color="black"
-                />
-              )}
-            </Pressable>
-          )
+            <TouchableOpacity
+              onPress={() => {
+                router.back();
+              }}
+              style={{ marginLeft: 16 }}
+            >
+              <Ionicons
+                name={"chevron-back-circle-outline"}
+                size={30}
+                color="tomato"
+              />
+            </TouchableOpacity>
+          ),
         })}
       />
       <Stack.Screen
         name="index"
         options={{
           headerShown: true,
-          title: "Menu",
-          headerRight: () => (
-            <Pressable onPress={() => {}} style={{ marginRight: 16 }}>
-              {({ pressed }) => (
-                <Ionicons
-                  name={pressed ? "cart" : "cart-outline"}
-                  size={24}
-                  color="blue"
-                />
-              )}
-            </Pressable>
-          ),
+          header: () => {
+            return <CostomHeader />;
+          },
         }}
+        
+      />
+       <Stack.Screen
+        name="cart"
+        options={{
+          headerShown: false,
+          presentation: 'modal'
+        }}
+        
       />
     </Stack>
   );

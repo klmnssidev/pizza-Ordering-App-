@@ -1,27 +1,41 @@
-import { Product } from "@/app/types";
+import { PizzaSize, Product } from "@/app/types";
 import products from "@/assets/data/products";
 import Button from "@/components/Button";
-import { useCart } from '@/providors/sotre';
+import { useCart } from "@/providors/sotre";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-
 const ProductDetails = () => {
-  const [selectedSize, setSelectedSize] = useState("M");
-  const { id } = useLocalSearchParams();
-  const sizes = ["S", "M", "L", "XL"];
-  const addToCart = useCart();
-  const product: Product | undefined = products.find(
-    (p) => p.id === Number(id)
-  );
-
+  const [selectedSize, setSelectedSize] = useState<PizzaSize>("M");
+  const params = useLocalSearchParams();
+  const id =
+    typeof params.id === "string" ? parseInt(params.id, 10) : undefined;
+  const sizes: PizzaSize[] = ["S", "M", "L", "XL"];
+  const { addToCart } = useCart();
+  const product: Product | undefined = id
+    ? products.find((p) => p.id === id)
+    : undefined;
   if (!product) {
     return (
-      <View>
-        <Text>Product not found</Text>
+      <View style={styles.container}>
+        <Text style={styles.text}>Product not found</Text>
       </View>
     );
   }
+  const selectedSizePrice: number = (() => {
+    switch (selectedSize) {
+      case "S":
+        return product.price - 2;
+      case "M":
+        return product.price;
+      case "L":
+        return product.price + 2;
+      case "XL":
+        return product.price + 3;
+      default:
+        return product.price;
+    }
+  })();
 
   return (
     <View style={styles.container}>
@@ -40,14 +54,14 @@ const ProductDetails = () => {
             }}
             style={[
               styles.size,
-              { backgroundColor: selectedSize === size ? "gray" : "white" },
+              { backgroundColor: selectedSize === size ? "tomato" : "white" },
             ]}
             onPress={() => setSelectedSize(size)}
           >
             <Text
               style={[
                 styles.text,
-                { color: selectedSize === size ? "white" : "black" },
+                { color: selectedSize === size ? "white" : "back" },
               ]}
             >
               {size}
@@ -55,12 +69,17 @@ const ProductDetails = () => {
           </Pressable>
         ))}
       </View>
-      <Text style={styles.price}>Price:${product.price}</Text>
+      <Text style={styles.price}>Price:${selectedSizePrice.toPrecision(4)}</Text>
       <Button
         onPress={() => {
-         addToCart
+          addToCart({
+            product: product,
+            size: selectedSize,
+            selectedSizePrice: selectedSizePrice,
+            quantity: 1,
+          });
         }}
-        text="Add to cart"
+        text={`Add to cart`}
       />
     </View>
   );

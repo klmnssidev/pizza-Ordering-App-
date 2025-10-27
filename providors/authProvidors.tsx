@@ -9,11 +9,15 @@ import React, {
 import { supabase } from "../app/lib/supaBase";
 
 type AuthProps = {
+  email: string;
   session: Session | null;
   loading: boolean;
 };
 
-const AuthContext = createContext<AuthProps>({ session: null, loading: true  });
+const AuthContext = createContext<AuthProps>({
+  session: null, loading: true,
+  email: ""
+});
 
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
@@ -27,7 +31,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     fatchSession();
   }, []);
   return (
-    <AuthContext.Provider value={{ session, loading }}>
+    <AuthContext.Provider value={{ session, loading, email: session?.user.email || "" }}>
       {children}
     </AuthContext.Provider>
   );

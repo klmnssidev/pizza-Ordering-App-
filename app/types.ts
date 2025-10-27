@@ -13,6 +13,7 @@ export type CartItem = {
   product_id: number;
   size: PizzaSize;
   quantity: number;
+  selectedSizePrice: number;
 };
 
 export const OrderStatusList: OrderStatus[] = [

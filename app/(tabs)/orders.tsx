@@ -1,15 +1,61 @@
-import React from 'react'
-import { Text, View } from 'react-native'
+import { Ionicons } from "@expo/vector-icons";
+import React from "react";
+import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 
-const orders = () => {
+const OrdersScreen = () => {
   return (
-    <View  style={{flex: 1, padding: 10 , backgroundColor: 'black' }}>
-      <Image source={{ uri: 'https://www.apple.com/v/home/takeover/r/images/overview/iphone-17-pro/iphone_17_pro_logo__e4njmz5zbwuq_large_2x.png'}} style={{width: '100%', height: '50%', resizeMode: 'contain'}}/>
-      <View >
-      <Image source={{ uri: 'https://www.apple.com/v/home/takeover/r/images/overview/iphone-17-pro/iphone_17_pro__cwk14kjd9i0y_large_2x.png'}} style={{width: '100%', height: '50%', resizeMode: 'contain'}}/>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <View style={styles.iconContainer}>
+          <Ionicons name="receipt-outline" size={60} color="#666" />
+        </View>
+        <Text style={styles.title}>Your Orders</Text>
+        <Text style={styles.subtitle}>
+          Your food orders will appear here once you start placing orders.
+        </Text>
+        <Text style={styles.emptyState}>
+          No orders yet - explore the menu to get started!
+        </Text>
       </View>
-    </View>
-  )
-}
+    </SafeAreaView>
+  );
+};
 
-export default orders
+export default OrdersScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f5f5f5",
+    paddingBottom: 100, // Add space for the floating tab bar
+  },
+  content: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 20,
+  },
+  iconContainer: {
+    marginBottom: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#333",
+    marginBottom: 8,
+    textAlign: "center",
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#666",
+    textAlign: "center",
+    marginBottom: 16,
+    lineHeight: 24,
+  },
+  emptyState: {
+    fontSize: 14,
+    color: "#999",
+    textAlign: "center",
+    fontStyle: "italic",
+  },
+});

@@ -1,18 +1,40 @@
-import { Stack } from "expo-router";
-import { Text } from "react-native";
+import { Stack } from 'expo-router';
+import React from 'react';
+import { AuthProvider } from '../providors/authProvidors';
 
-export default function RootLayout() {
+
+function AppLayout() {
+
   return (
-    <Stack>
-      <Stack.Screen
-        name="/(tabs)menu/index"
-        options={{
-          headerShown: false,
-          headerLeft: () => (
-            <Text style={{ marginLeft: 10, color: "red" }}>Left</Text>
-          ),
-        }}
-      />
-    </Stack>
-  );
+    <AuthProvider >
+      <Stack>
+        <Stack.Screen
+          name="(Auth)"
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="(tabs)"
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen 
+          name="checkoutPage" 
+          options={{ 
+            headerShown: false 
+          }} 
+        />
+        <Stack.Screen 
+          name="index" 
+          options={{ 
+            headerShown: false 
+          }} 
+        />
+      </Stack>
+    </AuthProvider>
+  )
 }
+
+export default AppLayout

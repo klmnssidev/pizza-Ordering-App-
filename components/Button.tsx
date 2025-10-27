@@ -19,7 +19,7 @@ Button.displayName = "Button";
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#007AFF",
+    backgroundColor: 'tomato',
     padding: 15,
     alignItems: "center",
     borderRadius: 100,
